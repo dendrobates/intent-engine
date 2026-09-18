@@ -123,7 +123,7 @@ The vocabulary of facts and obligations (PII, payment data, customer-facing, int
 
 ## What the files look like
 
-Syntax is undecided. The shapes below are the model written out, not a proposal for the serialization. Four files, written by four different people, and two projections that are derived from them and never written by hand.
+Syntax is undecided. The example below is the model written out, not a proposal for the serialization. Four files, written by four different people, and two projections that are derived from them and never written by hand.
 
 The app's intent file. Written by the product owner. It names no region, no technology, no regulation.
 
@@ -227,7 +227,7 @@ No one person has to understand all four files. The product owner never reads a 
 
 ## Consumers
 
-Version one ships a schema and exactly two reference consumers, one per projection. A spec with no consumers dies. A tool with no spec becomes a product.
+Version one ships three things: the schema, an agent loader, and a pipeline agent, one reference consumer for each projection.
 
 The agent loader reads the intent file and the organization's profile catalog and presents the coding projection to a coding agent before it writes anything: what the system is, what it must not decide, which platform abstractions to use. It never presents a regulation. It is the bridge from this language to the instruction files agents already read, so adoption does not require replacing anyone's tooling. In the first mode it shapes suggestions. In the second mode it is the input.
 
@@ -256,7 +256,7 @@ The first two recruits are the people who own the two halves the project joins. 
 
 ## Open questions
 
-- [ ] Name. Undecided; intent-engine is the placeholder. Known collisions to check against before choosing: Tenet, Covenant, Mandate, Invariant, Operator, Construct, Agent Spec, Promise.
+- [ ] Name. Undecided; intent-engine is the placeholder.
 - [ ] Core vocabulary. Which facts and obligations ship in the core namespace for version one, and which are left to profiles and organizational extensions.
 - [ ] Serialization. YAML for adoption, or a purpose-built syntax for precision. The non-executable rule is easier to hold with a purpose-built syntax and harder to adopt.
 - [ ] Attestation format. How a platform declares a satisfier, how a codebase declares one, and what counts as evidence for each enforcement tag.
