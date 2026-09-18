@@ -1,0 +1,11 @@
+# Internal material never enters this repository.
+internal/
+*internal*
+*Internal*
+*Commercial*
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

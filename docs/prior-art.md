@@ -1,0 +1,27 @@
+# Prior Art Notes
+
+Searched 2026-09-18. Nothing existing does what the charter describes. The pieces it composes all exist.
+
+| Project | What it does | Where it stops | Relationship |
+| --- | --- | --- | --- |
+| AGENTS.md (Agentic AI Foundation, Linux Foundation) | Markdown instruction file read by coding agents | Prose, no schema, no enforcement | Consumer. The agent loader emits the coding projection into it. |
+| GitHub Spec Kit, Kiro, Tessl | Spec-driven development: feature specs, constitutions, steering files, organization usage specs | Per repository, prose or per-feature, enforced only through generated tests, no targets, no profiles | Adjacent. Vendors in this space state that governance across an organization is the unsolved problem. |
+| Policy Cards (arXiv, October 2025) | Machine-readable runtime governance for AI agents: allow/deny rules, obligations, evidence, crosswalks to NIST AI RMF and the EU AI Act | Governs the agent at runtime, not the system the agent builds | Adjacent. Read before naming obligation and evidence fields. |
+| OSCAL (NIST) | Catalogs, profiles, system security plans; 2026 extensions add enforcement modes (block, warn, monitor) for AI compliance evidence | Compliance controls only; no developer-facing projection | Consumed. Profiles should import OSCAL profiles. Enforcement tags should not reinvent OSCAL's. |
+| Open Application Model, Score | Separate a workload's intent from platform configuration | No obligations, data classification, or regulation | Adjacent, platform side. |
+| Kratix | Builds internal platforms from "Promises" | Platform capability, not intent | Name collision on "Promise." |
+| Oracle Open Agent Specification | Declares agent graphs and workflows | Different problem | Name collision on "Agent Spec." |
+| Intent Engineering Framework (Huryn) | Methodology for configuring agents: strategy, constraints, autonomy boundaries, stop rules | Not a format, not machine-readable, not enforced | Adjacent vocabulary. |
+
+## Sources
+
+- https://dev.to/krlz/spec-driven-development-in-2026-what-it-is-the-tooling-and-how-teams-actually-use-it-2fk2
+- https://tessl.io/blog/tessl-launches-spec-driven-framework-and-registry
+- https://www.truefoundry.com/blog/spec-driven-development-ai-agents
+- https://arxiv.org/abs/2510.24383
+- https://arxiv.org/html/2604.13767v1
+- https://zylos.ai/research/2026-04-22-declarative-agent-specification-configuration-languages/
+- https://docs.kratix.io/workshop/writing-a-promise/kratix-and-promises
+- https://www.productcompass.pm/p/intent-engineering-framework-for-ai-agents
+- https://pages.nist.gov/OSCAL/
+- https://agents.md
