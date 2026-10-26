@@ -126,8 +126,16 @@ The language has seven parts. Take the example "this is a customer-facing ecomme
 | Profiles | Versioned, separately maintained mappings that expand an obligation, given the facts and the target, into concrete requirements. Where enumerated judgment lives: regulation, the organization's standards, a domain's conventions, an operating tier. | EU profile expands "stored correctly" to residency, encryption at rest, retention limits; tier-2 profile expands "stays available" to a recovery time and a data loss bound |
 | Deployment targets | Declarations of where the system runs: a name, a region, the profiles that apply there. A default target exists from the first commit so the pipeline runs before any placement decision is made. | target: default (organization baseline); later target: eu-prod; region: EU; profiles: EU data protection |
 | Satisfiers | Declarations by a platform or a codebase that a requirement is met, with evidence. | Platform attests "encrypted at rest for PII" via its managed data store |
-| Projections | The two readings of one file: the coding projection (facts, prohibitions, abstractions to use) and the pipeline projection (resolved requirements per target). | Coder: do not fix the region. Pipeline: bind the data store to the EU region |
+| Projections | Two documents derived from the file, never written by hand. The coding projection is built from the facts and the organization's whole profile catalog: what the system is, what the coder must not decide, which platform abstractions to use. It is the same for every target. The pipeline projection is built per target from the facts, that target's profiles, and the available satisfiers: each obligation resolved to requirements, each requirement marked satisfied by the platform or left for the code to prove. | Coder: store PII through the platform data store; do not fix a region, choose an encryption method, or set retention. Pipeline, eu-prod: residency EU, encryption at rest, retention limit; residency and encryption satisfied by the platform data store; retention checked in code. |
 | Precedence | The rule for combining layers: organization, domain, repository, task. | Org declares PII handling; the app cannot weaken it |
+
+Three terms connect the parts.
+
+| Term | Definition |
+| --- | --- |
+| Requirement | What a profile produces. An obligation made concrete for the facts and the target, stated so a consumer can check it. |
+| Evidence | What a satisfier carries. The proof the pipeline checks, in the form the attestation format defines. |
+| Attestation | The act of publishing a satisfier. |
 
 The intent file holds facts and obligations and nothing else. It never names a technology. "Use KMS" does not appear in it. The platform says "I satisfy encryption at rest for PII," the profile says that requirement follows from the facts, and the gate checks the two against each other. Attestation is what keeps the how out of the file.
 
