@@ -38,6 +38,7 @@ Nothing existing does what this charter describes. Several projects sit next to 
 | Open Application Model, [Score](https://score.dev) | Separate a workload's intent from platform configuration | No obligations, data classification, or regulation | Adjacent on the platform side. |
 | [Kratix](https://kratix.io) | Builds internal platforms from "Promises" | Platform capability, not intent | Name collision. Kratix owns "Promise" in this space; the charter uses the word only as lineage. |
 | Oracle Open Agent Specification | Declares agent graphs and workflows | Different problem | Name collision. Avoid "Agent Spec" or anything near it. |
+| ATIF v2.0 (Harbor) | Open format for the record of an agent session: prompts, model replies, tool calls, tool results | Records what an agent did. States nothing about what the system must be. No obligations, targets or profiles | Adjacent, evidence side. Not consumed in version one. A later consumer could attach a trajectory as provenance for generated code. |
 
 The specific combination here does not exist anywhere: one non-executable file, two projections, targets and profiles carrying region and regulation, prohibitions derived from the profile catalog. The pieces it composes all do.
 
