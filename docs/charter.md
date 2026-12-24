@@ -1,12 +1,12 @@
 # Intent Language Project Charter
 
-Draft 2026-09-28 · Rick
+Draft 2026-11-17 · Rick
 
 ## Summary
 
 When agents write most of the code, code stops being the source of truth. Intent becomes the source of truth, and production is the evidence of whether intent is being kept. Evidence needs a standard. You cannot measure conformance to an intent you cannot enumerate. This project defines an open, non-executable language that makes intent enumerable enough to measure.
 
-The language captures, in one versioned file, every judgment a human would otherwise have to make and remake: what the system is for, who it serves, what data it handles, what must hold for availability, cost, observability, compatibility, security, and regulation, and the organization's own standards. Regulatory compliance is one profile among many, not the sole purpose. It says what, never how. Whether an obligation is met in application code or by the platform is the consumer's decision, not the file's.
+The language captures the judgments a human would otherwise have to make and remake, as far as they can be stated in advance: what the system is for, who it serves, what data it handles, what must hold for availability, cost, observability, compatibility, security, and regulation, and the organization's own standards. Regulatory compliance is one profile among many, not the sole purpose. It says what, never how. Whether an obligation is met in application code or by the platform is the consumer's decision, not the file's.
 
 The file is read twice before the code ships. A coding agent reads one projection before it writes code: what the system is and what it must not decide. A delivery pipeline reads the other before the code ships: everything that depends on where and under what rules the system is deployed. After the code ships, production is held to the same file. The project's purpose is both: gate the code before it ships, and hold production to the intent after. Version one delivers the gate and defines the feedback report; producing that report is a later consumer.
 
@@ -32,6 +32,7 @@ Nothing existing does what this charter describes. Several projects sit next to 
 | --- | --- | --- | --- |
 | [AGENTS.md](https://agents.md) (Agentic AI Foundation, Linux Foundation) | Markdown instruction file read by coding agents | Prose, no schema, no enforcement | Consumer. The agent loader emits the coding projection into it. |
 | [GitHub Spec Kit](https://github.com/github/spec-kit), [Kiro](https://kiro.dev), [Tessl](https://tessl.io) | Spec-driven development: feature specs, constitutions, steering files, organization usage specs | Per repository, prose or per-feature, enforced only through generated tests, no targets, no profiles | Adjacent. Vendors in this space state that governance across an organization is the unsolved problem. |
+| [Regenerative software](https://chadfowler.com/regenerative-software/) (Chad Fowler, The Phoenix Architecture) | Systems built to be regenerated: specification, evaluations, context boundaries and provenance outlive the code | One system and its team; evaluations are executable; names no owner for constraints that cross systems | Adjacent, at the system level. Source of the regeneration test and of evidence that expires. A system's behavioral specification sits beside the intent file, not inside it. |
 | [Policy Cards](https://arxiv.org/abs/2510.24383) (arXiv, 2025) | Machine-readable runtime governance for AI agents: allow/deny rules, obligations, evidence, crosswalks to NIST AI RMF and the EU AI Act | Governs the agent at runtime, not the system the agent builds; no code or pipeline binding | Adjacent. Read before naming obligation and evidence fields. |
 | [OSCAL](https://pages.nist.gov/OSCAL/) (NIST) | Catalogs, profiles, and system security plans for compliance controls; 2026 extensions add enforcement modes for AI compliance evidence | Compliance controls only; no developer-facing projection | Consumed. Profiles should be able to import an OSCAL profile. Enforcement tags should not reinvent OSCAL's. |
 | Open Application Model, [Score](https://score.dev) | Separate a workload's intent from platform configuration | No obligations, data classification, or regulation | Adjacent on the platform side. |
@@ -78,6 +79,8 @@ The design constraint this imposes: nothing in the language may assume an agent 
 
 Intent is every decision a human would otherwise make by hand, at design time, at review, or at three in the morning, that can be stated in advance as a fact or an obligation. Regulation is one source of those decisions and the easiest to explain. It is not the scope.
 
+The test: regenerate the system tomorrow from nothing. If you would care that a property changed, it is intent and it belongs in a file. If you would not, it is implementation, and the language is silent on it.
+
 The first version enumerates these categories in the core vocabulary. Each is a namespace of facts and obligations, and each is extensible.
 
 | Category | Facts | Obligations (examples) |
@@ -97,13 +100,25 @@ Observability is a category, and it is also the measurement channel for every ot
 
 A category not in the list is added as a namespace, by the organization or by a contributed profile, without a change to the core. The core stays small. The catalog grows.
 
+### Kinds of intent
+
+An agent will face decisions nobody wrote a rule for, and some of them are moral and ethical decisions. Ethical intent is not fully enumerated. It can be inferred, if enough of the rest is declared. What the system is for, who it serves, what the organization has bound itself to, and why: an agent that has those can infer what the organization would want where no rule exists. So the language carries every kind of intent an organization has. Three examples:
+
+| Kind | What it states | Declared by | Where it lives |
+| --- | --- | --- | --- |
+| Business intent | What the system is for, who it serves, what data it handles, what it is worth, what it may cost | The product owner | The intent file |
+| Architectural intent | What must hold across every system in the organization: boundaries, interfaces, platforms, what production must be able to show | Architecture | Organizational profiles |
+| Regulatory intent | What the law requires where the system runs | Compliance | Profiles attached to targets |
+
+The list is not closed. An organization names the kinds it has, the same way it adds a category. Kinds do not rank. Obligations of every kind accumulate, and none weakens another.
+
 ### What is enumerable
 
 Not all intent can be enumerated today. The language says which part is which.
 
 1. **Enumerable and checkable now.** The obligation resolves to requirements a consumer can verify against code or satisfier evidence without knowing where the system runs. Secrets never in code. Every service has an owner. No breaking change without a version.
 2. **Enumerable, conditional on the target.** The obligation resolves only once a target and its profiles are known. "PII stored correctly" means nothing until a region and a regulation say what correctly is. The pipeline checks it per target.
-3. **Not enumerable yet.** The intent is real, and no one can yet state it as a checkable requirement. A checkout that does not surprise the customer is intent. No profile says what surprise is. It is declared so it is not lost, and binds nothing until it moves up.
+3. **Not enumerable yet.** The intent is real, and no one can yet state it as a checkable requirement. A checkout that does not surprise the customer is intent. No profile says what surprise is. It is declared so it is not lost, and binds nothing until it moves up. It cannot gate. It still reaches the coder in the coding projection, because that is the intent an agent needs when it decides something nobody enumerated.
 
 The categories describe when an obligation resolves. The enforcement tags describe how it is checked. The two are independent.
 
@@ -149,17 +164,19 @@ Precedence is two rules and both fit in one sentence. Facts compose downward: an
 
 Each obligation carries an enforcement tag that tells consumers how it gets checked: a hard gate, a model-judged rubric, or advisory. Without the tag, CI cannot honor it and the agent cannot tell what is negotiable.
 
+Each obligation also carries its reason. Policy engines carry none, and this language does not repeat that. The reason is what an agent reasons from when two obligations meet, and what a human reads before changing one. An obligation whose reason no one can state is a candidate for removal. The reasons travel with the coding projection. They are what the agent infers from.
+
 The vocabulary of facts and obligations (PII, payment data, customer-facing, internal) is the hard part. It has to be small, namespaced, and extensible, or every profile gets rewritten per organization. Deciding what goes in the core is the first governance decision the project makes, and it is made in this charter, not in a pull request.
 
 ### Feedback
 
-Production is the evidence, so the loop closes there. An obligation that passes the gate and fails in production is evidence that something is wrong. So is a satisfier attestation that turns out to be false. The project records it as a report naming the obligation, the target, and the evidence, in the same shape as the pipeline projection. Version one defines the report. Producing it is a later consumer. Whether the intent file, the profile, or the satisfier changes is a human decision, and the project does not make it. An automatic update loop is a later consumer. The shape exists from the start, or the language is a gate that never learns. The report is data. Nothing in it executes.
+Production is the evidence, so the loop closes there. An obligation that passes the gate and fails in production is evidence that something is wrong. So is a satisfier attestation that turns out to be false. Evidence has a date. A requirement is satisfied only while its evidence still supports it. Traffic, data and dependencies change under code that has not changed, so an attestation that was true at the gate can stop being true in production with no commit. The project records it as a report naming the obligation, the target, and the evidence, in the same shape as the pipeline projection. Version one defines the report. Producing it is a later consumer. Whether the intent file, the profile, or the satisfier changes is a human decision, and the project does not make it. An automatic update loop is a later consumer. The shape exists from the start, or the language is a gate that never learns. The report is data. Nothing in it executes.
 
 ## What the files look like
 
 Syntax is undecided. The example below is the model written out, not a proposal for the serialization. Four files, written by four different people, and two projections that are derived from them and never written by hand.
 
-The app's intent file. Written by the product owner. It names no region, no technology, no regulation.
+The app's intent file. Written by the product owner. It names no region, no technology, no regulation. Each obligation carries its reason. The last one is not enumerable yet.
 
 ```
 system: storefront
@@ -172,11 +189,19 @@ facts:
   cost-unit: order
 obligations:
   - pii.stored-correctly          enforce: gate
+      because: customers gave it to us to complete an order, nothing else
   - payment.handled-correctly     enforce: gate
+      because: a failure or a leak costs the customer money
   - checkout.available            enforce: gate
+      because: an order that cannot be placed is revenue lost
   - cost.per-unit within bound    enforce: advisory
+      because: margin per order is the business
   - api.no-breaking-change        enforce: gate
+      because: partners build on it
   - requests.traceable            enforce: gate
+      because: production has to show whether the rest was kept
+  - checkout.no-surprise          enforce: advisory
+      because: a customer who feels tricked does not come back
 ```
 
 Deployment targets. The default target exists before any placement decision and is what the pipeline resolves against from the first commit. A concrete target, written by whoever owns the environment, adds a region and profiles on top of it.
@@ -220,7 +245,7 @@ provides:
   - pii.retention: configurable
   - pii.retention: auditable
   - pii.access-logged
-evidence: attestation signed by platform team, per region
+evidence: attestation signed by platform team, per region, valid 90d
 ```
 
 The coding projection. Derived by the agent loader from the intent file and the organization's whole profile catalog, then handed to the coding agent. It is the same for every target because it is built from every profile the organization could ever apply.
@@ -231,6 +256,13 @@ use: platform/datastore for any data tagged pii
 use: platform/payments for any data tagged payment
 do not decide: region, residency, encryption method, retention period, access logging, audit trail
 do not embed: regional endpoints, key material, retention values, audit sinks
+because:
+  pii: customers gave it to us to complete an order, nothing else
+  payment: a failure or a leak costs the customer money
+  checkout: an order that cannot be placed is revenue lost
+  api: partners build on it
+intended, not checkable yet:
+  checkout does not surprise the customer; a customer who feels tricked does not come back
 ```
 
 The pipeline projection for one target. Derived by the pipeline agents when eu-prod is declared. This is also the shape of the report a human reads when the build fails.
@@ -238,12 +270,14 @@ The pipeline projection for one target. Derived by the pipeline agents when eu-p
 ```
 target: eu-prod
 pii.stored-correctly  (gate)
-  pii.residency in-region   satisfied by platform/datastore @ eu   attested
-  pii.encrypted-at-rest     satisfied by platform/datastore        attested
-  pii.retention at-most 30d satisfied by platform/datastore        attested
-  pii.retention auditable   satisfied by platform/datastore        attested
-  pii.access-logged         satisfied by platform/datastore        attested
+  pii.residency in-region   satisfied by platform/datastore @ eu   attested, valid 90d
+  pii.encrypted-at-rest     satisfied by platform/datastore        attested, valid 90d
+  pii.retention at-most 30d satisfied by platform/datastore        attested, valid 90d
+  pii.retention auditable   satisfied by platform/datastore        attested, valid 90d
+  pii.access-logged         satisfied by platform/datastore        attested, valid 90d
   code decides none of the above                                   verified by scan
+checkout.no-surprise  (advisory)
+  not enumerable yet                                               not checked
 result: pass
 ```
 
@@ -255,7 +289,7 @@ If the code had fixed a US region anywhere, the last line reads "code fixes regi
 | --- | --- | --- |
 | Intent file | Product owner, with the team | The system's purpose or data changes |
 | Deployment target | Whoever owns the environment | The system goes somewhere new |
-| Profile | Compliance or security, versioned; or imported from OSCAL | A regulation or an internal standard changes |
+| Profile | Compliance, security or architecture, versioned; or imported from OSCAL | A regulation or an internal standard changes |
 | Satisfier | The platform team, per capability | The platform gains or loses a capability |
 | Coding projection | Nobody. Derived. | Any of the above changes |
 | Pipeline projection | Nobody. Derived per target. | Any of the above changes |
@@ -296,7 +330,7 @@ The first two recruits are the people who own the two halves the project joins. 
 - [ ] Name. Undecided; intent-engine is the placeholder.
 - [ ] Core vocabulary. Which facts and obligations ship in the core namespace for version one, and which are left to profiles and organizational extensions.
 - [ ] Serialization. YAML for adoption, or a purpose-built syntax for precision. The non-executable rule is easier to hold with a purpose-built syntax and harder to adopt.
-- [ ] Attestation format. How a platform declares a satisfier, how a codebase declares one, and what counts as evidence for each enforcement tag.
+- [ ] Attestation format. How a platform declares a satisfier, how a codebase declares one, and what counts as evidence for each enforcement tag, and how long evidence stays valid.
 - [ ] Reference profile scope. Version one ships `core/pii` and `eu/data-protection`. Whether a third reference profile is needed to prove the layer generalizes is undecided.
 - [ ] Enumeration boundary. Which obligations in the core vocabulary are gate-checkable, which are target-conditional, and which are advisory in version one.
 - [ ] Feedback format. What the report contains, and whether version one only records or also proposes a change.

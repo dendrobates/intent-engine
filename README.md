@@ -11,7 +11,7 @@ An open, non-executable language for declaring what a system is and what must ho
 
 ## Status
 
-Private draft under review by a small group. Nothing here is released.
+Unannounced draft under review by a small group. Nothing here is released.
 
 ## License
 
